@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+.venv/
+
+# JetBrains IDEs
+.idea/
+*.iml
+
+# Node / JS
+node_modules/
+dist/
+
+# System
+.DS_Store
+Thumbs.db
