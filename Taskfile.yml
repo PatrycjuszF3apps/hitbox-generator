@@ -1,0 +1,31 @@
+version: '3'
+
+vars:
+  IMAGE_NAME: hitbox-generator
+  ASSETS_DIR: input_assets
+
+tasks:
+  build:
+    desc: "Build the Docker image for the hitbox generator"
+    cmds:
+      - docker build -t {{.IMAGE_NAME}} .
+
+  batch:
+    desc: "Process all PNG files in the assets directory. Overwrites existing JSON files."
+    cmds:
+      - docker run --rm -v $PWD/{{.ASSETS_DIR}}:/app/{{.ASSETS_DIR}} {{.IMAGE_NAME}} -d {{.ASSETS_DIR}}
+
+  generate:
+    desc: "Generate a hitbox for a specific file. Usage: task generate FILE=input_assets/star.png"
+    cmds:
+      - docker run --rm -v $PWD/{{.ASSETS_DIR}}:/app/{{.ASSETS_DIR}} {{.IMAGE_NAME}} -f {{.FILE}}
+
+  batch-high-res:
+    desc: "Batch process with high precision (more vertices)"
+    cmds:
+      - docker run --rm -v $PWD/{{.ASSETS_DIR}}:/app/{{.ASSETS_DIR}} {{.IMAGE_NAME}} -d {{.ASSETS_DIR}} -t 0.005
+
+  clean:
+    desc: "Remove all generated JSON files from the assets directory"
+    cmds:
+      - rm -f {{.ASSETS_DIR}}/*-hitbox.json
